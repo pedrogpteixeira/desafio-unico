@@ -114,12 +114,37 @@ test('source and Netlify routes remain intact', () => {
 });
 
 
-test('robots.txt is deployed as a real static asset before SPA redirects', () => {
-  assert.match(readFileSync('public/robots.txt', 'utf8'), /^User-agent: \*\nAllow: \/\n$/);
-  assert.match(readFileSync('public/_redirects', 'utf8'), /\/\* \/index\.html 200/);
+test('robots.txt and static assets take priority over the 404 fallback', () => {
+  assert.match(readFileSync('public/robots.txt', 'utf8').replace(/\r\n/g, '\n'), /^User-agent: \*\nAllow: \/\n$/);
+  assert.match(readFileSync('public/_redirects', 'utf8'), /\/\* \/404\.html 404/);
   const html = readFileSync('src/app/app.component.html', 'utf8');
   assert.match(html, /@if \(initialRouteReady\(\)\) \{\s*<footer class="site-footer"/);
   const app = readFileSync('src/app/app.component.ts', 'utf8');
   assert.match(app, /NavigationEnd/);
   assert.match(app, /initialRouteReady\.set\(true\)/);
+});
+
+
+test('production publishes brand metadata on both routes and only valid URLs in sitemap', () => {
+  const f = run({ context: 'production', siteUrl: 'https://desafiounico.pt' });
+  try {
+    assert.equal(f.result.status, 0, f.result.stderr);
+    for (const name of ['index.html', 'carreiras/index.html']) {
+      const html = f.read(name);
+      assert.match(html, /rel="icon" href="\/favicon.png"/);
+      assert.match(html, /property="og:image" content="https:\/\/desafiounico.pt\/social-share.png"/);
+      const json = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+      assert.equal(json['@graph'].find(n => n['@type'] === 'Organization').logo.url, 'https://desafiounico.pt/brand-logo.png');
+    }
+    assert.match(f.read('index.html'), /Parceiro Oficial Repsol/);
+    assert.equal((f.read('sitemap.xml').match(/<loc>/g) || []).length, 2);
+  } finally { cleanup(f); }
+});
+
+test('official assets exist and old unknown URLs return a static 404', () => {
+  for (const asset of ['favicon.png', 'favicon.ico', 'brand-logo.png', 'social-share.png']) {
+    assert.ok(existsSync(join('public', asset)), asset);
+  }
+  assert.match(readFileSync('public/404.html','utf8'), /name="robots" content="noindex,follow"/);
+  assert.match(readFileSync('netlify.toml','utf8'), /from = "\/\*"\s+to = "\/404.html"\s+status = 404\s+force = false/);
 });

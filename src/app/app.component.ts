@@ -41,13 +41,13 @@ export class AppComponent {
     }
     const description = careers
       ? 'Conhece a Desafio Único, descobre o nosso espírito de equipa e envia uma candidatura espontânea para oportunidades no setor energético.'
-      : 'Na Desafio Único ajudamos particulares e empresas a conhecer soluções de eletricidade e gás natural, com acompanhamento comercial próximo e esclarecimento de dúvidas.';
-    const ogTitle = careers ? 'Carreiras | Desafio Único' : 'Desafio Único | Energia para Casa e Empresas';
+      : 'Desafio Único, Parceiro Oficial Repsol. Acompanhamos particulares e empresas na análise e contratação de soluções de eletricidade e gás natural.';
+    const ogTitle = careers ? 'Carreiras | Desafio Único' : 'Desafio Único | Parceiro Oficial Repsol – Eletricidade e Gás';
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: ogTitle });
     this.meta.updateTag({ property: 'og:description', content: careers
       ? 'Conhece a nossa cultura de equipa e apresenta a tua candidatura à Desafio Único.'
-      : 'Eletricidade e gás natural para particulares e empresas, com acompanhamento comercial da Desafio Único.' });
+      : 'Desafio Único, Parceiro Oficial Repsol. Acompanhamos particulares e empresas na análise e contratação de soluções de eletricidade e gás natural.' });
 
     // Keep the canonical/OG URL in sync when Angular navigates without a reload.
     // Preview deployments and unconfigured local builds do not have an SEO origin.

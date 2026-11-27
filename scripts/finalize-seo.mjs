@@ -40,10 +40,10 @@ const pages = [
   {
     path: '/',
     file: indexFile,
-    title: 'Desafio Único | Eletricidade e Gás Natural para Casa e Empresas',
-    description: 'Na Desafio Único ajudamos particulares e empresas a conhecer soluções de eletricidade e gás natural, com acompanhamento comercial próximo e esclarecimento de dúvidas.',
-    ogTitle: 'Desafio Único | Energia para Casa e Empresas',
-    ogDescription: 'Eletricidade e gás natural para particulares e empresas, com acompanhamento comercial da Desafio Único.',
+    title: 'Desafio Único | Parceiro Oficial Repsol – Eletricidade e Gás',
+    description: 'Desafio Único, Parceiro Oficial Repsol. Acompanhamos particulares e empresas na análise e contratação de soluções de eletricidade e gás natural.',
+    ogTitle: 'Desafio Único | Parceiro Oficial Repsol – Eletricidade e Gás',
+    ogDescription: 'Desafio Único, Parceiro Oficial Repsol. Acompanhamos particulares e empresas na análise e contratação de soluções de eletricidade e gás natural.',
     pageType: 'WebPage',
   },
   {
@@ -79,6 +79,11 @@ for (const page of pages) {
   html = upsertMeta(html, 'property', 'og:title', page.ogTitle);
   html = upsertMeta(html, 'property', 'og:description', page.ogDescription);
   if (url) {
+    html = upsertMeta(html, 'property', 'og:image', `${origin}/social-share.png`);
+    html = upsertMeta(html, 'property', 'og:image:width', '1200');
+    html = upsertMeta(html, 'property', 'og:image:height', '630');
+    html = upsertMeta(html, 'property', 'og:image:alt', 'Logótipo Desafio Único');
+    html = upsertMeta(html, 'name', 'twitter:image', `${origin}/social-share.png`);
     const structuredData = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -88,7 +93,8 @@ for (const page of pages) {
         },
         {
           '@type': 'Organization', '@id': `${origin}/#organizacao`, url: `${origin}/`,
-          name: 'Desafio Único', description: 'Acompanhamento comercial em soluções de eletricidade e gás natural para particulares e empresas.',
+          name: 'Desafio Único', description: 'Parceiro Oficial Repsol, com acompanhamento comercial em soluções de eletricidade e gás natural para particulares e empresas.',
+          logo: { '@type': 'ImageObject', url: `${origin}/brand-logo.png`, width: 512, height: 512 },
           email: 'gestao@desafiounico.pt', telephone: '+351934509190',
           address: { '@type': 'PostalAddress', streetAddress: 'Rua Bartolomeu Dias 9', postalCode: '4200-126', addressLocality: 'Porto', addressCountry: 'PT' },
         },
