@@ -12,6 +12,9 @@
     </div>
     <p class="lead-fine">Este formulário é um pedido de contacto, não um contrato de fornecimento nem uma simulação de poupança garantida.</p>
   </div>
+  @if (success()) {
+    <du-form-success kind="lead" (restart)="restartForm()" />
+  } @else {
   <form name="pedidos-energia" method="POST" [formGroup]="form" (ngSubmit)="submit()" class="lead-form" [attr.aria-busy]="busy()" novalidate>
     <input type="hidden" name="form-name" value="pedidos-energia">
     <span class="lead-form-title">VAMOS ENCONTRAR A TUA SOLUÇÃO <span aria-hidden="true">↗</span></span>
@@ -40,5 +43,6 @@
     <p class="form-status" [class.field-error]="failed()" role="status" aria-live="polite">{{ status() }}</p>
     <p class="lead-smallprint">Sem promessas de poupança ou condições contratuais automáticas. A proposta está sujeita a análise e às tarifas Repsol em vigor.</p>
   </form>
+  }
 </section>
 <du-privacy #privacy />

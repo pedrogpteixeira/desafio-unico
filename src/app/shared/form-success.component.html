@@ -1,0 +1,27 @@
+<section #panel class="du-form-success" [attr.aria-labelledby]="kind() + '-success-title'">
+  <div class="du-success-top">
+    <span class="du-success-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" width="34" height="34"><path d="M7 16.5l6 6L25 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="du-success-tag">{{ kind() === 'lead' ? 'PEDIDO DE CONTACTO' : 'RECRUTAMENTO' }}<span>ENVIO CONFIRMADO</span></span>
+  </div>
+  <h3 #heading tabindex="-1" [id]="kind() + '-success-title'">{{ kind() === 'lead' ? 'Pedido enviado com sucesso!' : 'Candidatura enviada com sucesso!' }}</h3>
+  @if (kind() === 'lead') {
+    <p>Obrigado pelo teu interesse na Desafio Único. Recebemos o teu pedido de contacto.</p>
+  } @else {
+    <p>Obrigado por partilhares o teu próximo desafio connosco. Recebemos a tua candidatura e o teu CV.</p>
+  }
+  <div class="du-success-next">
+    <h4>O que acontece agora?</h4>
+    <ol>
+      @if (kind() === 'lead') {
+        <li><span aria-hidden="true">01</span><p>A nossa equipa irá analisar o teu pedido.</p></li>
+        <li><span aria-hidden="true">02</span><p>Entraremos em contacto através dos dados que indicaste para conhecer as tuas necessidades.</p></li>
+      } @else {
+        <li><span aria-hidden="true">01</span><p>A nossa equipa irá analisar a tua candidatura.</p></li>
+        <li><span aria-hidden="true">02</span><p>Se o teu perfil se enquadrar nas oportunidades disponíveis, entraremos em contacto contigo.</p></li>
+      }
+    </ol>
+  </div>
+  <button type="button" class="button lime du-success-restart" (click)="restart.emit()">{{ kind() === 'lead' ? 'Enviar novo pedido' : 'Enviar nova candidatura' }} <span aria-hidden="true">↗</span></button>
+</section>

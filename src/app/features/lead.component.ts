@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, isDevMode, signal } from '@angular/core';
+import { afterNextRender, ElementRef, Injector, ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, isDevMode, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { createLeadPayload, LeadSegment, LeadService, LEAD_SEGMENTS, LEAD_SERVICES, sendLead } from '../core/lead-form';
+import { FormSuccessComponent } from '../shared/form-success.component';
 import { PrivacyComponent } from '../shared/privacy.component';
 import { siteConfig } from '../data/site.config';
 
 @Component({
   selector: 'du-lead',
   standalone: true,
-  imports: [ReactiveFormsModule, PrivacyComponent],
+  imports: [ReactiveFormsModule, PrivacyComponent, FormSuccessComponent],
   templateUrl: './lead.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -17,7 +18,10 @@ export class LeadComponent {
   readonly contact = siteConfig.contact;
   readonly segments = LEAD_SEGMENTS;
   readonly services = LEAD_SERVICES;
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  private readonly injector = inject(Injector);
   readonly busy = signal(false);
+  readonly success = signal(false);
   readonly submitted = signal(false);
   readonly failed = signal(false);
   readonly status = signal('');
@@ -36,6 +40,8 @@ export class LeadComponent {
   });
 
   setRequest(segment: LeadSegment, service: LeadService = 'Quero aconselhamento'): void {
+    if (this.busy()) return;
+    this.success.set(false);
     this.form.patchValue({segment, service});
     this.updateCompanyValidators();
     this.changeDetector.markForCheck();
@@ -49,8 +55,14 @@ export class LeadComponent {
     company.updateValueAndValidity();
   }
 
-  async submit(): Promise<void> {
+  restartForm(): void {
     if (this.busy()) return;
+    this.success.set(false);
+    afterNextRender(() => this.host.nativeElement.querySelector<HTMLInputElement>('input[name="name"]')?.focus(), {injector: this.injector});
+  }
+
+  async submit(): Promise<void> {
+    if (this.busy() || this.success()) return;
     this.submitted.set(true);
     this.failed.set(false);
     this.status.set('');
@@ -74,10 +86,10 @@ export class LeadComponent {
     this.busy.set(true);
     try {
       await sendLead(createLeadPayload(this.form.getRawValue()));
-      this.status.set('Pedido enviado com sucesso. Obrigado pelo teu interesse; entraremos em contacto assim que possível.');
       this.form.reset();
       this.updateCompanyValidators();
       this.submitted.set(false);
+      this.success.set(true);
     } catch (error) {
       this.failed.set(true);
       this.status.set(error instanceof Error && error.name === 'TimeoutError'

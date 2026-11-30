@@ -658,3 +658,37 @@ du-lead { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .footer-contact-link, .footer-nav-links a, .footer-map-link, .lead-direct-phone span { transition: none; }
 }
+
+/* Confirmed submissions: shared visual language, independent lead and CV flows. */
+du-form-success { display: block; min-width: 0; align-self: start; }
+.du-form-success {
+  background: #f7f9f3;
+  color: var(--ink);
+  border: 1px solid #b9c9b4;
+  border-top: 5px solid #7aa344;
+  box-shadow: 16px 16px 0 #768c6d15;
+  padding: clamp(24px, 3.5vw, 52px);
+  scroll-margin-top: 12px;
+  animation: du-enter .35s ease both;
+}
+.du-success-top { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+.du-success-icon { display: grid; place-items: center; width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%; background: var(--lime); color: var(--ink); }
+.du-success-icon svg { display: block; }
+.du-success-tag { font: 800 10px/1.6 'Manrope', sans-serif; letter-spacing: 1.4px; color: #53694a; overflow-wrap: anywhere; }
+.du-success-tag > span { display: block; color: var(--ink); }
+.du-form-success h3 { margin: 0 0 14px; font: 800 clamp(28px, 3vw, 44px)/1.12 'Manrope', sans-serif; letter-spacing: -1.3px; }
+.du-form-success h3:focus-visible { outline: 2px solid #53694a; outline-offset: 5px; }
+.du-form-success p { margin: 0; font-size: 15px; line-height: 1.65; color: #46574a; }
+.du-success-next { margin: 28px 0; padding: 22px 0; border-top: 1px solid #cbd7c4; border-bottom: 1px solid #cbd7c4; }
+.du-success-next h4 { margin: 0 0 18px; font: 800 12px/1.4 'Manrope', sans-serif; text-transform: uppercase; letter-spacing: 1.4px; }
+.du-success-next ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.du-success-next li { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.du-success-next li > span { color: #53694a; font-size: 11px; font-weight: 800; }
+.du-success-next li p { font-size: 14px; }
+.du-success-restart { width: 100%; text-align: left; gap: 15px; }
+@media (max-width: 700px) {
+  .du-form-success { margin-top: 12px; box-shadow: 8px 8px 0 #768c6d15; }
+  .du-success-top { gap: 14px; margin-bottom: 24px; }
+  .du-success-icon { width: 60px; height: 60px; flex-basis: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .du-form-success { animation: none; } }
