@@ -1,5 +1,5 @@
 <section id="candidatura" class="section application">
-  <div><span class="label">04 — DÁ O PRIMEIRO PASSO</span><h2>Não encontras<br>a tua vaga?<br><em>Cria o teu<br>próprio desafio.</em></h2><p>Conta-nos quem és e o que te move.<br>Envia a tua candidatura espontânea.</p><span class="asterisk" aria-hidden="true">✳</span></div>
+  <div><span class="label">04 — DÁ O PRIMEIRO PASSO</span><h2>Não encontras<br>a tua vaga?<br><em>Cria o teu<br>próprio desafio.</em></h2><p>Conta-nos quem és e o que te move.<br>Envia a tua candidatura espontânea.</p></div>
   @if (success()) {
     <du-form-success kind="application" (restart)="restartForm()" />
   } @else {
@@ -35,7 +35,7 @@
     <label class="consent"><input name="consent" formControlName="consent" type="checkbox" required [attr.aria-invalid]="submitted() && form.controls.consent.invalid"><span>Autorizo o tratamento dos dados enviados para análise da minha candidatura. <button type="button" (click)="privacy.open()">Informação de privacidade</button></span></label>
     @if(submitted() && form.controls.consent.invalid){<p class="field-error">É necessário confirmar a autorização para enviar.</p>}
     <p class="honeypot" aria-hidden="true"><label>Não preencher<input name="bot-field" formControlName="bot-field" tabindex="-1" autocomplete="off"></label></p>
-    <button type="submit" [disabled]="busy()" class="button lime submit">{{busy()?'A enviar…':'Enviar candidatura'}} <span>↗</span></button>
+    <button type="submit" [disabled]="busy()" class="button lime submit">{{busy()?'A enviar…':'Enviar candidatura'}}</button>
     <p class="form-status" [class.field-error]="failed()" role="status" aria-live="polite">{{status()}}</p>
   </form>
   }

@@ -7,9 +7,7 @@ export const siteConfig = {
     phoneHref: 'tel:+351934509190',
     email: 'gestao@desafiounico.pt',
     emailHref: 'mailto:gestao@desafiounico.pt',
-    addressStreet: 'Rua Bartolomeu Dias 9',
-    addressCity: '4200-126 Porto',
-    mapsHref: 'https://www.google.com/maps/search/?api=1&query=Rua%20Bartolomeu%20Dias%209%2C%204200-126%20Porto',
+    addressCity: 'Porto',
     hours: 'Segunda a sexta · 10h–18h',
   },
   // O uso de logótipos, claims de parceria e ofertas concretas requer validação com a Desafio Único/Repsol.

@@ -96,7 +96,7 @@ for (const page of pages) {
           name: 'Desafio Único', description: 'Parceiro Oficial Repsol, com acompanhamento comercial em soluções de eletricidade e gás natural para particulares e empresas.',
           logo: { '@type': 'ImageObject', url: `${origin}/brand-logo.png`, width: 512, height: 512 },
           email: 'gestao@desafiounico.pt', telephone: '+351934509190',
-          address: { '@type': 'PostalAddress', streetAddress: 'Rua Bartolomeu Dias 9', postalCode: '4200-126', addressLocality: 'Porto', addressCountry: 'PT' },
+          address: { '@type': 'PostalAddress', addressLocality: 'Porto', addressCountry: 'PT' },
         },
         {
           '@type': page.pageType, '@id': `${url}#pagina`, url,

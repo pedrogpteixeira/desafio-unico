@@ -27,7 +27,7 @@ import { siteConfig } from '../data/site.config';
             <span><i aria-hidden="true"></i> Evolução</span>
           </div>
           <a class="story-link" [routerLink]="careers() ? '/carreiras' : '/'" [fragment]="careers() ? 'oportunidades' : 'abordagem'">
-            {{ careers() ? 'Explorar oportunidades' : 'Conhecer a nossa abordagem' }} <span aria-hidden="true">↗</span>
+            {{ careers() ? 'Explorar oportunidades' : 'Conhecer a nossa abordagem' }}
           </a>
         </div>
         <div class="story-visual">
@@ -50,7 +50,7 @@ import { siteConfig } from '../data/site.config';
             @if (playing()) {
               <button type="button" class="story-stop" (click)="stop()">Fechar vídeo <span aria-hidden="true">×</span></button>
             }
-            <span class="story-frame-corner" aria-hidden="true">↗</span>
+
           </div>
           <div class="story-visual-caption">
             <span>01 / {{ careers() ? 'EQUIPA' : 'ENERGIA' }}</span>

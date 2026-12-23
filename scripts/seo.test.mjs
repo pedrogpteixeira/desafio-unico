@@ -134,7 +134,9 @@ test('production publishes brand metadata on both routes and only valid URLs in 
       assert.match(html, /rel="icon" href="\/favicon.png"/);
       assert.match(html, /property="og:image" content="https:\/\/desafiounico.pt\/social-share.png"/);
       const json = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
-      assert.equal(json['@graph'].find(n => n['@type'] === 'Organization').logo.url, 'https://desafiounico.pt/brand-logo.png');
+      const organization = json['@graph'].find(n => n['@type'] === 'Organization');
+      assert.equal(organization.logo.url, 'https://desafiounico.pt/brand-logo.png');
+      assert.deepEqual(organization.address, { '@type': 'PostalAddress', addressLocality: 'Porto', addressCountry: 'PT' });
     }
     assert.match(f.read('index.html'), /Parceiro Oficial Repsol/);
     assert.equal((f.read('sitemap.xml').match(/<loc>/g) || []).length, 2);

@@ -5,7 +5,7 @@
     </span>
     <span class="du-success-tag">{{ kind() === 'lead' ? 'PEDIDO DE CONTACTO' : 'RECRUTAMENTO' }}<span>ENVIO CONFIRMADO</span></span>
   </div>
-  <h3 #heading tabindex="-1" [id]="kind() + '-success-title'">{{ kind() === 'lead' ? 'Pedido enviado com sucesso!' : 'Candidatura enviada com sucesso!' }}</h3>
+  <h3 #heading tabindex="-1" [id]="kind() + '-success-title'">{{ kind() === 'lead' ? 'Pedido enviado com sucesso' : 'Candidatura enviada com sucesso' }}</h3>
   @if (kind() === 'lead') {
     <p>Obrigado pelo teu interesse na Desafio Único. Recebemos o teu pedido de contacto.</p>
   } @else {
@@ -23,5 +23,5 @@
       }
     </ol>
   </div>
-  <button type="button" class="button lime du-success-restart" (click)="restart.emit()">{{ kind() === 'lead' ? 'Enviar novo pedido' : 'Enviar nova candidatura' }} <span aria-hidden="true">↗</span></button>
+  <button type="button" class="button lime du-success-restart" (click)="restart.emit()">{{ kind() === 'lead' ? 'Enviar novo pedido' : 'Enviar nova candidatura' }}</button>
 </section>
